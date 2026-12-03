@@ -112,6 +112,10 @@
 5. **本机 MPS `RealESRGAN_x4plus` 85/15 融合超分**：
    - 720p 无损拆帧后走本机 FP16 分块羽化 4× 超分并缩回 `1920×1080`，与原帧 Lanczos 基底按 85%/15% 混合，规避云端超分切块清晰度断层与丢帧，同时兼顾发丝星饰锐度与半写实丝绒肤质。
 
+| 开场抽帧基准（`f=0`） | 开场持布定妆图（已选用） | 裂空抽帧基准（`f=135`） | 不透明裂空定妆图 v2（已选用） |
+| :---: | :---: | :---: | :---: |
+| ![src_cloth](assets/derived/src_frame-01-f0.png) | ![ref_cloth](assets/derived/ref_scene_cloth.jpg) | ![src_rift](assets/derived/src_frame-05-f135.png) | ![ref_rift](assets/derived/ref_scene_rift_v2.jpg) |
+
 | 最终 v4 720p 母带 vs 本机 RealESRGAN 1080p 实拍对照（`f=116`） |
 | :---: |
 | ![cmp_upscale_v4](assets/audit/cmp_720p_vs_1080p_realesrgan_v4_f116.png) |
@@ -151,13 +155,15 @@
 ```bash
 # 1. 创建 Flow 项目并准备静音底稿、响度合规 BGM 与关键抽帧
 gflow-cli project create --name "liekong-gemini-catgirl-replicate" --json
-mkdir -p work/frames_720p work/frames_1080p work/scene_cloth work/scene_rift
+mkdir -p work/frames_720p work/frames_1080p work/scene_cloth work/scene_rift work/derived
 
 ffmpeg -v error -i assets/source/duoma_liekong_white_1080p.mp4 -c:v copy -an work/duoma_muted.mp4
 ffmpeg -v error -i assets/source/duoma_liekong_white_1080p.mp4 -vn -c:a copy work/orig_bgm.m4a
 uv run <media-tools>/scripts/media.py audio loudnorm --input work/orig_bgm.m4a --output work/orig_bgm_norm.m4a --target -16
+uv run <media-tools>/scripts/media.py video frames \
+  --input assets/source/duoma_liekong_white_1080p.mp4 --frames 0,135 --out-dir work/derived --prefix src_frame
 
-# 2. 生成 2 张 16:9 同场景定妆参考图（0 视频积分）
+# 2. 生成 2 张 16:9 同场景定妆参考图（0 视频积分），各出 2 张候选后择优拷入 assets/derived/
 gflow-cli image i2i "<prompts/01_scene_cloth_v1_selected.txt 正文>" \
   --ref assets/derived/src_frame-01-f0.png \
   --ref assets/source/01-人物半身像-v1.png \
@@ -167,6 +173,10 @@ gflow-cli image i2i "<prompts/02_scene_rift_v2_selected.txt 正文>" \
   --ref assets/derived/src_frame-05-f135.png \
   --ref assets/source/01-人物半身像-v1.png \
   --model nano-pro --aspect 16:9 -n 2 --project <PROJECT_ID> --out work/scene_rift --json
+
+# 从 work/scene_cloth 与 work/scene_rift 各选 1 张通过目检的候选图，保存为：
+#   assets/derived/ref_scene_cloth.jpg
+#   assets/derived/ref_scene_rift_v2.jpg
 
 # 3. 3 图联锁提交 Omni 1.2 720p 重绘（15 积分）
 gflow-cli video edit work/duoma_muted.mp4 "<prompts/03_video_edit_720p_v4_selected.txt 正文>" \

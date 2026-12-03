@@ -1,4 +1,4 @@
-# 07 - 720p 正式母带视频重绘（v4，撤掉引发白模直通硬切的 ref_scene_tear.jpg，回归 3 图单镜头架构 + 全程连续左手解剖 + 盖布与裂缝双重物理遮挡）
+# 03 - 720p 正式母带视频重绘（v4，撤掉引发白模直通硬切的 ref_scene_tear.jpg，回归 3 图单镜头架构 + 全程连续左手解剖 + 盖布与裂缝双重物理遮挡）
 # 命令：gflow-cli video edit work/duoma_muted.mp4 "<prompt>" --model omni-1.2 --aspect 16:9 --resolution 720p --max-credits 60
 # 参考图顺序（3 refs，验证单镜头无硬切架构）：
 #   1. assets/derived/ref_scene_cloth.jpg（开场持布棚拍定妆基准）

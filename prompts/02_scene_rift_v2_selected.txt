@@ -1,5 +1,5 @@
 # 02 - 同场景裂空现影定妆图（v2，修正裂缝下沿半透明穿帮与顶部猫耳留白）
-# 命令：gflow-cli image i2i --model nano-pro --aspect 16:9 -n 2 --project 8734fbc1-92b1-455e-a668-31b4afe1b05f
+# 命令：gflow-cli image i2i --model nano-pro --aspect 16:9 -n 2 --project <PROJECT_ID>
 # 参考图顺序：
 #   1. assets/derived/src_frame-05-f135.png（裂空构图、碎玻璃碎片、暗黑空间洞口与前伸发光左手基准）
 #   2. assets/source/01-人物半身像-v1.png（面部五官、异色瞳、猫耳与星法师上装身份基准）

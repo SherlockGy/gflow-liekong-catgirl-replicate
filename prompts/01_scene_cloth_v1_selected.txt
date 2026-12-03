@@ -1,5 +1,5 @@
 # 01 - 同场景开场持布定妆图（v1）
-# 命令：gflow-cli image i2i --model nano-pro --aspect 16:9 -n 2 --project 8734fbc1-92b1-455e-a668-31b4afe1b05f
+# 命令：gflow-cli image i2i --model nano-pro --aspect 16:9 -n 2 --project <PROJECT_ID>
 # 参考图顺序：
 #   1. assets/derived/src_frame-01-f0.png（开场持布站姿、双臂握布位置与浅灰蓝极简棚拍构图基准）
 #   2. assets/source/01-人物半身像-v1.png（角色面部、异色瞳、紫发猫耳、四角星发饰与深靛蓝星法师上装及露肩宽袖基准）
